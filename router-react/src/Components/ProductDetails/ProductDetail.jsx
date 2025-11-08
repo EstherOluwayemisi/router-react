@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
+import "./ProductDetail.css";
 
 const ProductDetail = () => {
-  const { id } = useParams();
+  const { id } = useParams(); 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -24,24 +25,30 @@ const ProductDetail = () => {
         setLoading(false);
       });
   }, [id]);
+
   if (loading) return <p>Loading Product Details...</p>;
-  if (error) return <p>Error :{error}</p>;
+  if (error) return <p>Error: {error}</p>;
 
   return (
-    <div>
+    <div className="product-details">
+      <img src={product.image} alt={product.title} />
       <h1>{product.title}</h1>
       <p>{product.description}</p>
       <p>
         <strong>Category:</strong> {product.category}
       </p>
       <p>
-        <strong>Price:</strong> {product.price}
+        <strong>Price:</strong> ${product.price}
       </p>
+      <Link to="/product" className="back-btn">
+        ← Back to Products
+      </Link>
     </div>
   );
 };
 
 export default ProductDetail;
+
 
 // You forgot to import useEffect. Without this, React doesn’t know what useEffect is, and your code will crash.
 // useEffect lets you run side effects like fetching data after the component renders.
